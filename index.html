@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEFORGE AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #09090f;
+    color: white;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+.status {
+    color: #4ade80;
+    font-size: 12px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #a855f7;
+}
+
+.hero p {
+    color: #9999aa;
+    line-height: 1.6;
+}
+
+.card {
+    background: #11111b;
+    border: 1px solid #252538;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #c4b5fd;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    background: #080810;
+    border: 1px solid #303044;
+    border-radius: 10px;
+    padding: 15px;
+    color: white;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+input:focus {
+    border-color: #a855f7;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #9333ea;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #a855f7;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.statusbox {
+    display: none;
+    background: #0c0c16;
+    border: 1px solid #29293a;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.statusbox p {
+    color: #b8b8c9;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.progress {
+    height: 6px;
+    background: #222233;
+    border-radius: 10px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+.progressbar {
+    height: 100%;
+    width: 0%;
+    background: #a855f7;
+    transition: width .3s;
+}
+
+.lock {
+    display: none;
+}
+
+.download {
+    display: none;
+    margin-top: 20px;
+}
+
+.error {
+    color: #f87171;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: #555566;
+    font-size: 12px;
+    margin-top: 50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">GAMEFORGE<span> AI</span></div>
+    <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<section class="hero">
+    <h1>Roblox <span>→ HTML</span></h1>
+    <p>Turn game ideas into browser-playable experiences.</p>
+    <p>Generate. Preview. Download. Play.</p>
+</section>
+
+<div class="card">
+
+    <label>ROBLOX GAME URL</label>
+
+    <input
+        type="url"
+        id="gameUrl"
+        placeholder="https://www.roblox.com/games/..."
+    >
+
+    <button id="generateBtn" onclick="generateGame()">
+        GENERATE HTML GAME
+    </button>
+
+    <div class="statusbox" id="statusbox">
+        <strong id="statusText">Initializing...</strong>
+        <p id="statusDescription">Preparing generation.</p>
+
+        <div class="progress">
+            <div class="progressbar" id="progressbar"></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card lock" id="lockCard">
+
+    <label>🔒 DOWNLOAD SECURITY</label>
+
+    <p style="color:#9999aa;font-size:14px;margin-bottom:15px">
+        Your game has been generated. Enter the passcode to unlock the download.
+    </p>
+
+    <input
+        type="password"
+        id="passcode"
+        placeholder="Enter passcode..."
+    >
+
+    <button onclick="unlockDownload()">UNLOCK DOWNLOAD</button>
+
+    <p class="error" id="error"></p>
+
+    <div class="download" id="downloadArea">
+        <button onclick="downloadGame()">⬇ DOWNLOAD HTML GAME</button>
+    </div>
+
+</div>
+
+<footer>
+    GAMEFORGE AI • HTML GAME GENERATOR
+</footer>
+
+</div>
+
+<script>
+
+let generatedHTML = "";
+
+async function generateGame() {
+
+    const url = document.getElementById("gameUrl").value.trim();
+
+    if (!url) {
+        alert("Please enter a Roblox game URL.");
+        return;
+    }
+
+    if (!url.includes("roblox.com")) {
+        alert("Please enter a valid Roblox URL.");
+        return;
+    }
+
+    const button = document.getElementById("generateBtn");
+    const statusbox = document.getElementById("statusbox");
+    const statusText = document.getElementById("statusText");
+    const description = document.getElementById("statusDescription");
+    const progress = document.getElementById("progressbar");
+
+    button.disabled = true;
+    button.innerText = "GENERATING...";
+    statusbox.style.display = "block";
+
+    const steps = [
+        ["Analyzing game link...", "Reading the submitted game URL."],
+        ["Building game environment...", "Preparing a browser game."],
+        ["Generating HTML...", "Creating standalone HTML code."],
+        ["Finalizing...", "Preparing your download."]
+    ];
+
+    for (let i = 0; i < steps.length; i++) {
+
+        statusText.innerText = steps[i][0];
+        description.innerText = steps[i][1];
+
+        progress.style.width = ((i + 1) / steps.length * 100) + "%";
+
+        await new Promise(resolve => setTimeout(resolve, 900));
+    }
+
+    // DEMO GENERATOR
+    // This generates a playable sample game.
+    // It does not actually recreate Roblox games using AI.
+
+    generatedHTML = createDemoGame(url);
+
+    statusText.innerText = "Generation complete!";
+    description.innerText = "Your demo HTML game is ready.";
+
+    document.getElementById("lockCard").style.display = "block";
+
+    button.disabled = false;
+    button.innerText = "GENERATE ANOTHER GAME";
+}
+
+function createDemoGame(gameUrl) {
+
+    return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Generated Mini Game</title>
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    margin: 0;
+}
+canvas {
+    background: #202030;
+    display: block;
+    margin: 20px auto;
+    border: 2px solid #555;
+}
+</style>
+</head>
+<body>
+
+<h1>Gem Collector</h1>
+<p>Use WASD or arrow keys to collect the purple gems!</p>
+<p id="score">Gems: 0</p>
+
+<canvas id="game" width="600" height="400"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let player = {x: 300, y: 200, size: 20};
+let gem = {
+    x: Math.random() * 560 + 20,
+    y: Math.random() * 360 + 20
+};
+
+let score = 0;
+let keys = {};
+
+document.addEventListener("keydown", e => keys[e.key.toLowerCase()] = true);
+document.addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
+
+function draw() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#a855f7";
+    ctx.beginPath();
+    ctx.arc(gem.x, gem.y, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#60a5fa";
+    ctx.fillRect(player.x, player.y, player.size, player.size);
+
+    if (keys["w"] || keys["arrowup"]) player.y -= 4;
+    if (keys["s"] || keys["arrowdown"]) player.y += 4;
+    if (keys["a"] || keys["arrowleft"]) player.x -= 4;
+    if (keys["d"] || keys["arrowright"]) player.x += 4;
+
+    player.x = Math.max(0, Math.min(canvas.width-player.size, player.x));
+    player.y = Math.max(0, Math.min(canvas.height-player.size, player.y));
+
+    if (
+        player.x < gem.x + 12 &&
+        player.x + player.size > gem.x - 12 &&
+        player.y < gem.y + 12 &&
+        player.y + player.size > gem.y - 12
+    ) {
+        score++;
+        document.getElementById("score").innerText = "Gems: " + score;
+
+        gem.x = Math.random() * (canvas.width - 30) + 15;
+        gem.y = Math.random() * (canvas.height - 30) + 15;
+    }
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+<\/script>
+</body>
+</html>`;
+}
+
+function unlockDownload() {
+
+    const password = document.getElementById("passcode").value;
+    const error = document.getElementById("error");
+
+    // DEMO PASSWORD CHECK
+    if (password === "mikeyspikey") {
+
+        error.innerText = "";
+
+        document.getElementById("downloadArea").style.display = "block";
+
+    } else {
+
+        error.innerText = "Incorrect passcode. Access denied.";
+        document.getElementById("downloadArea").style.display = "none";
+
+    }
+}
+
+function downloadGame() {
+
+    if (!generatedHTML) {
+        alert("Generate a game first!");
+        return;
+    }
+
+    const blob = new Blob(
+        [generatedHTML],
+        { type: "text/html" }
+    );
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "generated-game.html";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+</script>
+
+</body>
+</html>
