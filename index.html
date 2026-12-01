@@ -8,20 +8,21 @@
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
 body {
-    background: #09090f;
-    color: white;
     min-height: 100vh;
-    padding: 30px;
+    background: #090910;
+    color: white;
+    padding: 25px;
 }
 
 .container {
+    width: 100%;
     max-width: 850px;
     margin: auto;
 }
@@ -30,12 +31,12 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 60px;
+    margin-bottom: 65px;
 }
 
 .logo {
     font-size: 22px;
-    font-weight: bold;
+    font-weight: 900;
     letter-spacing: 2px;
 }
 
@@ -43,7 +44,7 @@ header {
     color: #a855f7;
 }
 
-.status {
+.online {
     color: #4ade80;
     font-size: 12px;
 }
@@ -54,8 +55,8 @@ header {
 }
 
 .hero h1 {
-    font-size: 48px;
-    margin-bottom: 15px;
+    font-size: clamp(35px, 7vw, 55px);
+    margin-bottom: 12px;
 }
 
 .hero h1 span {
@@ -63,83 +64,139 @@ header {
 }
 
 .hero p {
-    color: #9999aa;
-    line-height: 1.6;
+    color: #9292a5;
+    line-height: 1.7;
 }
 
 .card {
-    background: #11111b;
-    border: 1px solid #252538;
-    border-radius: 16px;
+    background: #12121d;
+    border: 1px solid #29293c;
     padding: 25px;
+    border-radius: 16px;
     margin-bottom: 20px;
 }
 
 label {
     display: block;
-    margin-bottom: 12px;
-    font-size: 13px;
     color: #c4b5fd;
+    font-size: 12px;
     font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
 }
 
-input {
+input, textarea, select {
     width: 100%;
-    background: #080810;
-    border: 1px solid #303044;
-    border-radius: 10px;
-    padding: 15px;
+    background: #090910;
     color: white;
+    border: 1px solid #333349;
+    border-radius: 9px;
+    padding: 14px;
     outline: none;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
+    font-size: 14px;
 }
 
-input:focus {
+input:focus, textarea:focus, select:focus {
     border-color: #a855f7;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.5;
 }
 
 button {
     width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
     background: #9333ea;
     color: white;
-    font-size: 15px;
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
     font-weight: bold;
+    font-size: 14px;
     cursor: pointer;
     transition: .2s;
 }
 
 button:hover {
     background: #a855f7;
-    transform: translateY(-1px);
 }
 
 button:disabled {
     opacity: .5;
     cursor: not-allowed;
-    transform: none;
+}
+
+.secondary {
+    background: #252538;
+    margin-top: 10px;
+}
+
+.secondary:hover {
+    background: #35354c;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.game-preview {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.game-icon {
+    width: 130px;
+    height: 130px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: #222;
+}
+
+.game-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.game-info h2 {
+    font-size: 24px;
+    margin-bottom: 9px;
+}
+
+.game-info p {
+    color: #a78bfa;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 20px;
 }
 
 .statusbox {
-    display: none;
-    background: #0c0c16;
-    border: 1px solid #29293a;
-    border-radius: 12px;
-    padding: 20px;
     margin-top: 20px;
+    background: #090910;
+    border: 1px solid #29293c;
+    border-radius: 10px;
+    padding: 20px;
 }
 
 .statusbox p {
-    color: #b8b8c9;
-    margin-top: 10px;
-    font-size: 14px;
+    color: #9999aa;
+    font-size: 13px;
+    margin-top: 9px;
+    line-height: 1.5;
 }
 
 .progress {
-    height: 6px;
-    background: #222233;
+    height: 7px;
+    background: #252538;
     border-radius: 10px;
     margin-top: 18px;
     overflow: hidden;
@@ -147,33 +204,43 @@ button:disabled {
 
 .progressbar {
     height: 100%;
-    width: 0%;
-    background: #a855f7;
-    transition: width .3s;
-}
-
-.lock {
-    display: none;
-}
-
-.download {
-    display: none;
-    margin-top: 20px;
+    width: 0;
+    background: linear-gradient(90deg,#7c3aed,#c084fc);
+    transition: width .4s;
 }
 
 .error {
     color: #f87171;
-    margin-top: 10px;
     font-size: 13px;
+    margin-top: 12px;
+}
+
+.success {
+    color: #4ade80;
+    font-size: 13px;
+    margin-top: 12px;
 }
 
 footer {
     text-align: center;
-    color: #555566;
+    color: #55556a;
     font-size: 12px;
-    margin-top: 50px;
+    margin-top: 55px;
 }
 
+@media(max-width: 550px) {
+    body {
+        padding: 15px;
+    }
+
+    header {
+        margin-bottom: 45px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
 </style>
 </head>
 
@@ -183,16 +250,22 @@ footer {
 
 <header>
     <div class="logo">GAMEFORGE<span> AI</span></div>
-    <div class="status">● SYSTEM ONLINE</div>
+    <div class="online">● SYSTEM ONLINE</div>
 </header>
 
 <section class="hero">
     <h1>Roblox <span>→ HTML</span></h1>
-    <p>Turn game ideas into browser-playable experiences.</p>
-    <p>Generate. Preview. Download. Play.</p>
+    <p>
+        Recreate your favourite Roblox experiences
+        as playable browser games.
+    </p>
 </section>
 
-<div class="card">
+<!-- STEP 1: ROBLOX LINK -->
+
+<section class="card" id="linkSection">
+
+    <h2 class="section-title">01 / Find your Roblox game</h2>
 
     <label>ROBLOX GAME URL</label>
 
@@ -202,240 +275,439 @@ footer {
         placeholder="https://www.roblox.com/games/..."
     >
 
-    <button id="generateBtn" onclick="generateGame()">
-        GENERATE HTML GAME
+    <button id="analyzeBtn" onclick="analyzeGame()">
+        ANALYZE GAME →
     </button>
 
-    <div class="statusbox" id="statusbox">
-        <strong id="statusText">Initializing...</strong>
-        <p id="statusDescription">Preparing generation.</p>
+    <p class="error" id="lookupError"></p>
+
+</section>
+
+<!-- STEP 2: GAME DETAILS -->
+
+<section class="card hidden" id="previewSection">
+
+    <h2 class="section-title">02 / Confirm game details</h2>
+
+    <div class="game-preview">
+
+        <img
+            id="gameIcon"
+            class="game-icon"
+            alt="Roblox game icon"
+        >
+
+        <div class="game-info">
+            <h2 id="previewName">Game Name</h2>
+            <p id="previewCreator">Creator</p>
+            <p id="previewGenre">Genre</p>
+        </div>
+
+    </div>
+
+    <label>GAME NAME</label>
+    <input id="gameName" placeholder="Game name">
+
+    <label>GAME DESCRIPTION</label>
+    <textarea
+        id="gameDescription"
+        placeholder="Describe your game..."
+    ></textarea>
+
+    <label>GAME GENRE</label>
+    <select id="gameGenre">
+        <option value="Obby">Obby</option>
+        <option value="Simulator">Simulator</option>
+        <option value="Horror">Horror</option>
+        <option value="Survival">Survival</option>
+        <option value="Tycoon">Tycoon</option>
+        <option value="Roleplay">Roleplay</option>
+        <option value="Adventure">Adventure</option>
+        <option value="FPS">FPS</option>
+        <option value="Racing">Racing</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <button id="continueBtn" onclick="continueToGeneration()">
+        CONTINUE TO AI GENERATION →
+    </button>
+
+    <button class="secondary" onclick="goBack()">
+        BACK
+    </button>
+
+</section>
+
+<!-- STEP 3: GENERATION -->
+
+<section class="card hidden" id="generationSection">
+
+    <h2 class="section-title">03 / AI Game Generation</h2>
+
+    <div class="statusbox">
+
+        <strong id="statusText">Initializing AI...</strong>
+
+        <p id="statusDescription">
+            Preparing your game.
+        </p>
 
         <div class="progress">
             <div class="progressbar" id="progressbar"></div>
         </div>
+
     </div>
 
-</div>
+    <p class="error" id="generationError"></p>
 
-<div class="card lock" id="lockCard">
+</section>
 
-    <label>🔒 DOWNLOAD SECURITY</label>
+<!-- STEP 4: DOWNLOAD -->
 
-    <p style="color:#9999aa;font-size:14px;margin-bottom:15px">
-        Your game has been generated. Enter the passcode to unlock the download.
+<section class="card hidden" id="downloadSection">
+
+    <h2 class="section-title">04 / Your game is ready</h2>
+
+    <p style="color:#9999aa;line-height:1.6;margin-bottom:20px">
+        Your generated browser game is ready.
+        Enter your private passcode to download it.
     </p>
+
+    <label>DOWNLOAD PASSCODE</label>
 
     <input
         type="password"
         id="passcode"
-        placeholder="Enter passcode..."
+        placeholder="Enter your passcode..."
     >
 
-    <button onclick="unlockDownload()">UNLOCK DOWNLOAD</button>
+    <button onclick="unlockDownload()">
+        UNLOCK DOWNLOAD
+    </button>
 
-    <p class="error" id="error"></p>
+    <p class="error" id="passwordError"></p>
 
-    <div class="download" id="downloadArea">
-        <button onclick="downloadGame()">⬇ DOWNLOAD HTML GAME</button>
-    </div>
+    <p class="success" id="downloadSuccess"></p>
 
-</div>
+</section>
 
 <footer>
-    GAMEFORGE AI • HTML GAME GENERATOR
+    GAMEFORGE AI • POWERED BY AI
 </footer>
 
 </div>
 
 <script>
 
+// YOUR CLOUDFLARE WORKER ADDRESS
+const API_URL = "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev";
+
+let selectedGame = null;
 let generatedHTML = "";
 
-async function generateGame() {
+// ==============================
+// STEP 1: ANALYZE ROBLOX GAME
+// ==============================
 
-    const url = document.getElementById("gameUrl").value.trim();
+async function analyzeGame() {
 
-    if (!url) {
-        alert("Please enter a Roblox game URL.");
-        return;
-    }
+    const gameUrl = document.getElementById("gameUrl").value.trim();
 
-    if (!url.includes("roblox.com")) {
-        alert("Please enter a valid Roblox URL.");
-        return;
-    }
-
-    const button = document.getElementById("generateBtn");
-    const statusbox = document.getElementById("statusbox");
-    const statusText = document.getElementById("statusText");
-    const description = document.getElementById("statusDescription");
-    const progress = document.getElementById("progressbar");
-
-    button.disabled = true;
-    button.innerText = "GENERATING...";
-    statusbox.style.display = "block";
-
-    const steps = [
-        ["Analyzing game link...", "Reading the submitted game URL."],
-        ["Building game environment...", "Preparing a browser game."],
-        ["Generating HTML...", "Creating standalone HTML code."],
-        ["Finalizing...", "Preparing your download."]
-    ];
-
-    for (let i = 0; i < steps.length; i++) {
-
-        statusText.innerText = steps[i][0];
-        description.innerText = steps[i][1];
-
-        progress.style.width = ((i + 1) / steps.length * 100) + "%";
-
-        await new Promise(resolve => setTimeout(resolve, 900));
-    }
-
-    // DEMO GENERATOR
-    // This generates a playable sample game.
-    // It does not actually recreate Roblox games using AI.
-
-    generatedHTML = createDemoGame(url);
-
-    statusText.innerText = "Generation complete!";
-    description.innerText = "Your demo HTML game is ready.";
-
-    document.getElementById("lockCard").style.display = "block";
-
-    button.disabled = false;
-    button.innerText = "GENERATE ANOTHER GAME";
-}
-
-function createDemoGame(gameUrl) {
-
-    return `<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Generated Mini Game</title>
-<style>
-body {
-    background: #111;
-    color: white;
-    font-family: Arial;
-    text-align: center;
-    margin: 0;
-}
-canvas {
-    background: #202030;
-    display: block;
-    margin: 20px auto;
-    border: 2px solid #555;
-}
-</style>
-</head>
-<body>
-
-<h1>Gem Collector</h1>
-<p>Use WASD or arrow keys to collect the purple gems!</p>
-<p id="score">Gems: 0</p>
-
-<canvas id="game" width="600" height="400"></canvas>
-
-<script>
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
-
-let player = {x: 300, y: 200, size: 20};
-let gem = {
-    x: Math.random() * 560 + 20,
-    y: Math.random() * 360 + 20
-};
-
-let score = 0;
-let keys = {};
-
-document.addEventListener("keydown", e => keys[e.key.toLowerCase()] = true);
-document.addEventListener("keyup", e => keys[e.key.toLowerCase()] = false);
-
-function draw() {
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = "#a855f7";
-    ctx.beginPath();
-    ctx.arc(gem.x, gem.y, 10, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#60a5fa";
-    ctx.fillRect(player.x, player.y, player.size, player.size);
-
-    if (keys["w"] || keys["arrowup"]) player.y -= 4;
-    if (keys["s"] || keys["arrowdown"]) player.y += 4;
-    if (keys["a"] || keys["arrowleft"]) player.x -= 4;
-    if (keys["d"] || keys["arrowright"]) player.x += 4;
-
-    player.x = Math.max(0, Math.min(canvas.width-player.size, player.x));
-    player.y = Math.max(0, Math.min(canvas.height-player.size, player.y));
-
-    if (
-        player.x < gem.x + 12 &&
-        player.x + player.size > gem.x - 12 &&
-        player.y < gem.y + 12 &&
-        player.y + player.size > gem.y - 12
-    ) {
-        score++;
-        document.getElementById("score").innerText = "Gems: " + score;
-
-        gem.x = Math.random() * (canvas.width - 30) + 15;
-        gem.y = Math.random() * (canvas.height - 30) + 15;
-    }
-
-    requestAnimationFrame(draw);
-}
-
-draw();
-<\/script>
-</body>
-</html>`;
-}
-
-function unlockDownload() {
-
-    const password = document.getElementById("passcode").value;
-    const error = document.getElementById("error");
-
-    // DEMO PASSWORD CHECK
-    if (password === "mikeyspikey") {
-
-        error.innerText = "";
-
-        document.getElementById("downloadArea").style.display = "block";
-
-    } else {
-
-        error.innerText = "Incorrect passcode. Access denied.";
-        document.getElementById("downloadArea").style.display = "none";
-
-    }
-}
-
-function downloadGame() {
-
-    if (!generatedHTML) {
-        alert("Generate a game first!");
-        return;
-    }
-
-    const blob = new Blob(
-        [generatedHTML],
-        { type: "text/html" }
+    const match = gameUrl.match(
+        /roblox\.com\/games\/(\d+)/i
     );
 
-    const link = document.createElement("a");
+    const error = document.getElementById("lookupError");
+    const button = document.getElementById("analyzeBtn");
 
-    link.href = URL.createObjectURL(blob);
-    link.download = "generated-game.html";
+    error.innerText = "";
 
-    link.click();
+    if (!match) {
+        error.innerText = "Please enter a valid Roblox game URL.";
+        return;
+    }
 
-    URL.revokeObjectURL(link.href);
+    button.disabled = true;
+    button.innerText = "ANALYZING...";
+
+    try {
+
+        const response = await fetch(API_URL + "/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                placeId: match[1]
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Game lookup failed.");
+        }
+
+        selectedGame = data;
+
+        document.getElementById("gameIcon").src =
+            data.icon || "";
+
+        document.getElementById("gameName").value =
+            data.name || "";
+
+        document.getElementById("gameDescription").value =
+            data.description || "";
+
+        document.getElementById("gameGenre").value =
+            detectGenre(data.genre, data.name, data.description);
+
+        document.getElementById("previewName").innerText =
+            data.name || "Unknown Game";
+
+        document.getElementById("previewCreator").innerText =
+            "Creator: " + (data.creator || "Unknown");
+
+        document.getElementById("previewGenre").innerText =
+            "Roblox genre: " + (data.genre || "Unknown");
+
+        document.getElementById("previewSection").classList.remove("hidden");
+
+        document.getElementById("previewSection").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (err) {
+
+        error.innerText = err.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.innerText = "ANALYZE GAME →";
+
+    }
+}
+
+// ==============================
+// OPTIONAL GENRE DETECTION
+// ==============================
+
+function detectGenre(genre, name, description) {
+
+    const text = (
+        (genre || "") + " " +
+        (name || "") + " " +
+        (description || "")
+    ).toLowerCase();
+
+    const genres = [
+        ["horror", "Horror"],
+        ["obby", "Obby"],
+        ["simulator", "Simulator"],
+        ["tycoon", "Tycoon"],
+        ["survival", "Survival"],
+        ["roleplay", "Roleplay"],
+        ["racing", "Racing"],
+        ["adventure", "Adventure"]
+    ];
+
+    for (const [keyword, result] of genres) {
+        if (text.includes(keyword)) return result;
+    }
+
+    return "Other";
+}
+
+// ==============================
+// BACK BUTTON
+// ==============================
+
+function goBack() {
+
+    document.getElementById("previewSection").classList.add("hidden");
+
+    document.getElementById("linkSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// ==============================
+// STEP 2: CONTINUE
+// ==============================
+
+async function continueToGeneration() {
+
+    const name = document.getElementById("gameName").value.trim();
+    const description = document.getElementById("gameDescription").value.trim();
+    const genre = document.getElementById("gameGenre").value;
+
+    if (!name || !description) {
+        alert("Please enter a game name and description.");
+        return;
+    }
+
+    const game = {
+        name,
+        description,
+        genre,
+        creator: selectedGame.creator,
+        placeId: selectedGame.placeId,
+        universeId: selectedGame.universeId,
+        icon: selectedGame.icon
+    };
+
+    document.getElementById("previewSection").classList.add("hidden");
+    document.getElementById("generationSection").classList.remove("hidden");
+
+    document.getElementById("generationSection").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    await generateGame(game);
+
+}
+
+// ==============================
+// STEP 3: AI GENERATION
+// ==============================
+
+async function generateGame(game) {
+
+    const status = document.getElementById("statusText");
+    const description = document.getElementById("statusDescription");
+    const progress = document.getElementById("progressbar");
+    const error = document.getElementById("generationError");
+
+    error.innerText = "";
+
+    status.innerText = "Connecting to AI...";
+    description.innerText = "Sending game information.";
+    progress.style.width = "20%";
+
+    try {
+
+        const responsePromise = fetch(API_URL + "/generate", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ game })
+        });
+
+        const stages = [
+            ["Analyzing game concept...", 35],
+            ["Designing game environment...", 55],
+            ["Building gameplay systems...", 75],
+            ["Generating HTML...", 90]
+        ];
+
+        for (const stage of stages) {
+
+            status.innerText = stage[0];
+            progress.style.width = stage[1] + "%";
+
+            await new Promise(resolve => setTimeout(resolve, 900));
+
+        }
+
+        const response = await responsePromise;
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI generation failed.");
+        }
+
+        if (!data.html || !/^<!doctype html|^<html/i.test(data.html.trim())) {
+            throw new Error("The AI did not return a valid HTML game.");
+        }
+
+        generatedHTML = data.html;
+
+        progress.style.width = "100%";
+        status.innerText = "GAME GENERATION COMPLETE";
+        description.innerText = "Your HTML game is ready to download.";
+
+        document.getElementById("downloadSection").classList.remove("hidden");
+
+        document.getElementById("downloadSection").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (err) {
+
+        status.innerText = "GENERATION FAILED";
+        description.innerText = "Something went wrong.";
+        error.innerText = err.message;
+
+    }
+
+}
+
+// ==============================
+// STEP 4: PASSWORD PROTECTION
+// ==============================
+
+async function unlockDownload() {
+
+    const passcode = document.getElementById("passcode").value;
+
+    const error = document.getElementById("passwordError");
+    const success = document.getElementById("downloadSuccess");
+
+    error.innerText = "";
+    success.innerText = "";
+
+    if (!generatedHTML) {
+        error.innerText = "Generate a game first.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(API_URL + "/download", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                passcode,
+                html: generatedHTML
+            })
+        });
+
+        if (!response.ok) {
+
+            const data = await response.json();
+
+            throw new Error(data.error || "Access denied.");
+
+        }
+
+        const blob = await response.blob();
+
+        const downloadUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = downloadUrl;
+        link.download = "GAMEFORGE-GAME.html";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+
+        success.innerText = "Your game download has started!";
+
+    } catch (err) {
+
+        error.innerText = err.message;
+
+    }
+
 }
 
 </script>
